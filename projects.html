@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Portfolio of Eslam Tamer - Senior Graphic Designer specializing in Branding, Social Media, Print Design, Video Editing, and Photography.">
+
+<meta name="keywords" content="Graphic Designer, Branding, Social Media Design, Print Design, Video Editing, Photography, Portfolio">
+
+<meta name="author" content="Eslam Tamer">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslam Tamer | Senior Graphic Designer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="social-icons">
+    <a href="https://www.facebook.com/share/17wJmgc4gV/" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <a href="https://vt.tiktok.com/ZSCQ1bPFJ/" target="_blank">
+        <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="https://wa.me/201205731272" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="https://www.instagram.com/eslam_eato8" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+</div>
+
+<nav>
+
+    <h2 class="logo"><span>ESLAM</span> TAMER</h2>
+
+    <div class="menu-icon">☰</div>
+
+    <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html">All Projects</a></li>   es</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<section class="portfolio">
+
+    <div class="section-title">
+        <h2>All Projects</h2>
+        <p>Explore my complete portfolio of creative work.</p>
+    </div>
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="ابحث عن مشروع..."
+        >
+    </div>
+    <div class="filter-buttons">
+        <button class="active" data-filter="all">الكل</button>
+        <button data-filter="branding">Branding</button>
+        <button data-filter="social">Social Media</button>
+        <button data-filter="print">Print Design</button>
+        <button data-filter="photo">Photography</button>
+        <button data-filter="video">Video Editing</button>
+    </div>    
+ </div>
+ 
+ <div class="portfolio-card">
+        <a href="assets/images/project1.jpg">
+   
+        <img src="assets/images/project1.jpg" alt="اسلام تامر">
+    </a>
+
+    <div class="portfolio-content">
+        <h3>اسلام تامر</h3>
+
+        <p>
+            اكتب هنا وصفًا مختصرًا للمشروع، مثل فكرة التصميم،
+            الهدف منه، والخدمات التي قدمتها في هذا العمل.
+        </p>
+    </div>
+</div>
+        
+</section>
+
+<footer>
+
+    <p>© 2026 ESLAM TAMER | All Rights Reserved.</p>
+
+    <div class="footer-social">
+
+        <a href="https://www.facebook.com/share/17wJmgc4gV/" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/eslam_eato8" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/201205731272" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="https://vt.tiktok.com/ZSCQ1bPFJ/" target="_blank">
+            <i class="fab fa-tiktok"></i>
+        </a>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<script>
+const lightbox = GLightbox({
+    selector: '.portfolio-card a'
+});
+</script>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".portfolio-card");
+    
+    searchInput.addEventListener("keyup", function () {
+    
+        const value = this.value.toLowerCase();
+    
+        cards.forEach(card => {
+    
+            const text = card.innerText.toLowerCase();
+    
+            if(text.includes(value)){
+                card.style.display = "block";
+            }else{
+                card.style.display = "none";
+            }
+    
+        });
+    
+    });
+    </script>
+    <script>
+        const buttons = document.querySelectorAll(".filter-buttons button");
+        const cards = document.querySelectorAll(".portfolio-card");
+        
+        buttons.forEach(button => {
+        
+            button.addEventListener("click", () => {
+        
+                buttons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+        
+                const filter = button.dataset.filter;
+        
+                cards.forEach(card => {
+        
+                    if(filter === "all" || card.dataset.category === filter){
+                        card.style.display = "block";
+                    }else{
+                        card.style.display = "none";
+                    }
+        
+                });
+        
+            });
+        
+        });
+        </script>
+    <button id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <script>
+        const backToTop = document.getElementById("backToTop");
+        
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                backToTop.style.display = "block";
+            } else {
+                backToTop.style.display = "none";
+            }
+        });
+        
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+        </script>
+        <script>
+            const projects = document.querySelectorAll(".portfolio-card");
+            const loadMoreBtn = document.getElementById("loadMoreBtn");
+            
+            let visible = 6;
+            
+            // إخفاء كل المشاريع بعد أول 6
+            projects.forEach((project, index) => {
+                if(index >= visible){
+                    project.classList.add("hidden");
+                }
+            });
+            
+            loadMoreBtn.addEventListener("click", () => {
+            
+                let hiddenProjects = document.querySelectorAll(".portfolio-card.hidden");
+            
+                for(let i = 0; i < 6 && i < hiddenProjects.length; i++){
+                    hiddenProjects[i].classList.remove("hidden");
+                }
+            
+                if(document.querySelectorAll(".portfolio-card.hidden").length === 0){
+                    loadMoreBtn.style.display = "none";
+                }
+            
+            });
+            </script>
+</body>
+</html>
